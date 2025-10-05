@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>ISS Experience Explorer - NASA Space Apps Challenge</title>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">ISS Experience Explorer</div>
+            <div class="subtitle">Discover the International Space Station through the Cupola Window & Weightlessness</div>
+            <nav class="nav">
+                <button class="nav-btn home-btn" onclick="showPage('home')">🏠 Home</button>
+                <button class="nav-btn" onclick="showPage('cupola')">🌍 Cupola Views</button>
+                <button class="nav-btn" onclick="showPage('weightless')">🚀 Weightlessness Lab</button>
+            </nav>
+        </header>
+
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="section">
+                <h2>Welcome to the ISS Experience</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; text-align: center; color: #e0e0e0;">
+                    Step aboard the International Space Station and experience two of the most incredible sensory phenomena that astronauts encounter daily. Through our interactive platform, explore breathtaking Earth views through the cupola - the station's "window to the world" - and experiment with weightlessness, the unique environment that astronauts train for extensively in the Neutral Buoyancy Laboratory (NBL) at NASA's Sonny Carter Training Facility in Houston, Texas.
+                </p>
+            </div>
+
+            <div class="section earth-benefits">
+                <h3>How ISS Experiences Benefit Life on Earth</h3>
+                <div class="benefit-item">
+                    <div class="benefit-title">🌍 Earth Observation & Climate Science</div>
+                    <div>The cupola provides astronauts with unparalleled views of Earth, enabling crucial climate monitoring, disaster response, and environmental research that helps protect our planet.</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-title">🧪 Microgravity Research</div>
+                    <div>Weightlessness allows for groundbreaking experiments in medicine, materials science, and biology that are impossible on Earth, leading to new treatments and technologies.</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-title">🩺 Medical Advances</div>
+                    <div>Studies of how the human body adapts to weightlessness have led to treatments for osteoporosis, muscle atrophy, and cardiovascular disease on Earth.</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-title">🔬 Scientific Innovation</div>
+                    <div>The unique environment of space has enabled the development of new materials, pharmaceuticals, and technologies that improve life for everyone.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cupola Views Page -->
+        <div id="cupola" class="page">
+            <div class="section">
+                <h2>Cupola - Window to the World</h2>
+                <div class="cupola-content">
+                    <div class="video-controls">
+                        <button class="video-btn active" onclick="selectVideo(0, this)">👨‍🚀 Astronaut Andrew Morgan's View</button>
+                        <button class="video-btn" onclick="selectVideo(1, this)">🐟 Fish-Eye ISS Fly-Through</button>
+                        <button class="video-btn" onclick="selectVideo(2, this)">🌃 Flying Over Earth at Night</button>
+                        <button class="video-btn" onclick="selectVideo(3, this)">🪟 Amazing Cupola View</button>
+                        <button class="video-btn" onclick="selectVideo(4, this)">⏱️ ISS Cupola Time-lapse</button>
+                    </div>
+                    
+                    <div class="video-section">
+                        <div class="video-container">
+                            <iframe 
+                                id="youtubeVideo"
+                                class="youtube-video"
+                                src="https://www.youtube.com/embed/lQlYG8hOgAs?rel=0&modestbranding=1"
+                                title="YouTube video player" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="video-title" id="videoTitle">Look Back at Earth with NASA Astronaut Andrew Morgan</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="videoDescription">
+                <h2>About This View</h2>
+                <div class="video-description">
+                    Join NASA astronaut Andrew Morgan as he shares his personal experience looking back at Earth from the International Space Station. From the cupola, astronauts like Morgan witness our planet in a way that fundamentally changes their perspective on life, humanity, and our place in the cosmos. Morgan describes the profound emotional impact of seeing Earth floating in the darkness of space - a fragile blue marble that contains everything we've ever known. This personal account captures the sensory experience of being at the cupola, where astronauts can spend hours simply watching our planet rotate below, taking in the breathtaking views of continents, oceans, and weather systems. The cupola's seven windows provide a 360-degree view that allows astronauts to observe Earth from every angle, creating an immersive experience that many describe as spiritual. Morgan's reflections help us understand the Overview Effect - the cognitive shift that occurs when seeing Earth from space - and how this unique vantage point inspires astronauts to become advocates for environmental protection and global unity. Through his eyes, we gain insight into what it truly means to look back at our home planet from 400 kilometers above, floating in the vast emptiness of space.
+                </div>
+            </div>
+        </div>
+
+        <!-- Weightlessness Page -->
+        <div id="weightless" class="page">
+            <div class="section">
+                <h2>Weightlessness Simulation Lab</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #e0e0e0; text-align: center; margin-bottom: 20px;">
+                    Experience the sensation of weightlessness that astronauts train for in the Neutral Buoyancy Laboratory. In this simulation, objects float freely with realistic physics - they drift, rotate, and respond to your interactions just like they would aboard the ISS.
+                </p>
+                <div class="instruction">
+                    🚀 Click and drag objects to propel them through space! Watch them float with momentum and inertia!
+                </div>
+                
+                <div class="weightless-container" id="weightlessContainer">
+                    <div class="floating-object obj1 rotating" style="left: 50px; top: 100px;">
+                        <img src="spoon-png-image-1200.png" alt="Spoon">
+                    </div>
+                    <div class="floating-object obj2 floating-animation" style="left: 200px; top: 250px;">
+                        <img src="nasa.webp" alt="Astronaut Helmet">
+                    </div>
+                    <div class="floating-object obj3 rotating" style="left: 350px; top: 150px;">
+                        <img src="water.webp" alt="Water Bottle">
+                    </div>
+                    <div class="floating-object obj4 floating-animation" style="left: 500px; top: 300px;">
+                        <img src="camera.png" alt="Camera">
+                    </div>
+                    <div class="floating-object obj5 rotating" style="left: 150px; top: 400px;">
+                        <img src="pngtree-small-dark-red-apple-png-image_9956364.png" alt="Apple">
+                    </div>
+                    <div class="floating-object obj6 rotating" style="left: 150px; top: 400px;">
+                        <img src="comb_PNG50.png" alt="Comb">
+                    </div>
+                </div>
+
+                <div class="gravity-controls">
+                    <button class="gravity-btn" id="gravityBtn" onclick="toggleGravity()">
+                        Turn Gravity ON 🌍
+                    </button>
+                </div>
+            </div>
+
+            <div class="section earth-benefits">
+                <h3>How Weightlessness Training Benefits Earth</h3>
+                <p style="margin-bottom: 20px; line-height: 1.8;">
+                    Before experiencing true weightlessness aboard the ISS, astronauts train extensively in the Neutral Buoyancy Laboratory (NBL) - a massive 6.2 million gallon pool where they practice spacewalks in near-weightless conditions. This unique training facility and the research conducted in microgravity environments provide invaluable benefits to life on Earth.
+                </p>
+                <div class="benefit-item">
+                    <div class="benefit-title">🦴 Bone Density Research</div>
+                    <div>Studies of bone loss in microgravity have led to better treatments for osteoporosis and age-related bone diseases on Earth. Understanding how astronauts lose bone density at 10 times the rate of elderly patients has accelerated development of preventative therapies.</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-title">💊 Pharmaceutical Development</div>
+                    <div>The unique conditions of weightlessness allow for the creation of more perfect protein crystals, leading to better drug designs. Microgravity research has contributed to cancer treatments, vaccines, and therapies for diseases like Duchenne muscular dystrophy.</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-title">🫀 Cardiovascular Health</div>
+                    <div>Understanding how hearts adapt to weightlessness helps develop treatments for heart disease and circulatory problems. Research on fluid shifts in microgravity has improved treatments for edema and blood pressure regulation on Earth.</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-title">🧠 Neural Adaptation & Balance</div>
+                    <div>Research on how the brain adapts to weightlessness advances our understanding of balance disorders, vertigo, and neuroplasticity. This knowledge helps treat patients with inner ear problems and improves rehabilitation techniques for stroke victims.</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-title">🏊 NBL Training Applications</div>
+                    <div>The Neutral Buoyancy Laboratory's underwater training techniques have been adapted for physical therapy, rehabilitation programs, and training for extreme environments. The NBL's methods help patients regain mobility and strength in low-impact conditions.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
